@@ -1,26 +1,28 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react'
+import { useLoaderData } from 'react-router-dom'
 
-export default function Github() {
+function Github() {
+    const data = useLoaderData()
+    // const [data, setData] = useState([])
+    // useEffect(() => {
+    //  fetch('https://api.github.com/users/basantjamwal')
+    //  .then(response => response.json())
+    //  .then(data => {
+    //     console.log(data);
+    //     setData(data)
+    //  })
+    // }, [])
+    
   return (
-    <div className="mx-auto max-w-4xl px-4 py-16">
-      <h1 className="text-4xl font-bold text-gray-900">GitHub</h1>
-      <p className="mt-4 text-lg text-gray-600">
-        Visit our GitHub repository for source code and updates.
-      </p>
-      <a
-        href="https://github.com/basantjamwal"
-        target="_blank"
-        rel="noreferrer"
-        className="mt-8 inline-block rounded-lg bg-orange-700 px-5 py-3 text-white hover:bg-orange-800"
-      >
-        Open GitHub
-      </a>
-      <div className="mt-4">
-        <Link to="/" className="text-orange-700 hover:underline">
-          Back to home
-        </Link>
-      </div>
+    <div className='text-center m-4 bg-gray-600 text-white p-4 text-3xl'>Github followers: {data.followers}
+    <img src={data.avatar_url} alt="Git picture" width={300} />
     </div>
-  );
+  )
+}
+
+export default Github
+
+export const githubInfoLoader = async () => {
+    const response = await fetch('https://api.github.com/users/basantjamwal')
+    return response.json()
 }
