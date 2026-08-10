@@ -1,2 +1,5 @@
+# Environment files
 .env
-node_modules
+
+# Node modules
+node_modules/
