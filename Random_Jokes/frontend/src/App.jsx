@@ -1,8 +1,19 @@
-import { useState } from 'react'
+import { useState , useEffect} from 'react'
 import axios from 'axios';
 
 function App() {
   const [jokes, setjokes] = useState([])
+
+  useEffect(() => {
+    axios.get('api/jokes')
+      .then((responce) => {
+        setjokes(responce.data)
+      })
+      .catch((Error) => {
+        console.log(Error)
+      })
+  })
+
 
   return (
     <div className="min-h-screen bg-neutral-900 text-white flex flex-col items-center py-10">
