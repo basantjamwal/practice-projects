@@ -1,0 +1,212 @@
+[
+  {
+    "key": "phn-001",
+    "name": "Samsung Galaxy S25 Ultra",
+    "company": "Samsung",
+    "price": 1299.99,
+    "img": "https://picsum.photos/seed/phn001/400/400"
+  },
+  {
+    "key": "phn-002",
+    "name": "Apple iPhone 16 Pro Max",
+    "company": "Apple",
+    "price": 1199,
+    "img": "https://picsum.photos/seed/phn002/400/400"
+  },
+  {
+    "key": "phn-003",
+    "name": "Google Pixel 9 Pro XL",
+    "company": "Google",
+    "price": 1099,
+    "img": "https://picsum.photos/seed/phn003/400/400"
+  },
+  {
+    "key": "phn-004",
+    "name": "OnePlus 13",
+    "company": "OnePlus",
+    "price": 899,
+    "img": "https://picsum.photos/seed/phn004/400/400"
+  },
+  {
+    "key": "phn-005",
+    "name": "Xiaomi 15 Ultra",
+    "company": "Xiaomi",
+    "price": 1299,
+    "img": "https://picsum.photos/seed/phn005/400/400"
+  },
+  {
+    "key": "phn-006",
+    "name": "Nothing Phone 3",
+    "company": "Nothing",
+    "price": 699,
+    "img": "https://picsum.photos/seed/phn006/400/400"
+  },
+  {
+    "key": "phn-007",
+    "name": "Samsung Galaxy Z Fold 6",
+    "company": "Samsung",
+    "price": 1899,
+    "img": "https://picsum.photos/seed/phn007/400/400"
+  },
+  {
+    "key": "phn-008",
+    "name": "Samsung Galaxy Z Flip 6",
+    "company": "Samsung",
+    "price": 1099,
+    "img": "https://picsum.photos/seed/phn008/400/400"
+  },
+  {
+    "key": "phn-009",
+    "name": "iPhone 16",
+    "company": "Apple",
+    "price": 799,
+    "img": "https://picsum.photos/seed/phn009/400/400"
+  },
+  {
+    "key": "phn-010",
+    "name": "iPhone 16 Pro",
+    "company": "Apple",
+    "price": 999,
+    "img": "https://picsum.photos/seed/phn010/400/400"
+  },
+  {
+    "key": "phn-011",
+    "name": "Google Pixel 9",
+    "company": "Google",
+    "price": 799,
+    "img": "https://picsum.photos/seed/phn011/400/400"
+  },
+  {
+    "key": "phn-012",
+    "name": "Google Pixel 9 Pro",
+    "company": "Google",
+    "price": 999,
+    "img": "https://picsum.photos/seed/phn012/400/400"
+  },
+  {
+    "key": "phn-013",
+    "name": "OnePlus 13R",
+    "company": "OnePlus",
+    "price": 599,
+    "img": "https://picsum.photos/seed/phn013/400/400"
+  },
+  {
+    "key": "phn-014",
+    "name": "Xiaomi 15",
+    "company": "Xiaomi",
+    "price": 899,
+    "img": "https://picsum.photos/seed/phn014/400/400"
+  },
+  {
+    "key": "phn-015",
+    "name": "Redmi Note 14 Pro+",
+    "company": "Xiaomi",
+    "price": 499,
+    "img": "https://picsum.photos/seed/phn015/400/400"
+  },
+  {
+    "key": "phn-016",
+    "name": "Realme GT 7 Pro",
+    "company": "Realme",
+    "price": 749,
+    "img": "https://picsum.photos/seed/phn016/400/400"
+  },
+  {
+    "key": "phn-017",
+    "name": "Realme 14 Pro+",
+    "company": "Realme",
+    "price": 449,
+    "img": "https://picsum.photos/seed/phn017/400/400"
+  },
+  {
+    "key": "phn-018",
+    "name": "Vivo X200 Pro",
+    "company": "Vivo",
+    "price": 999,
+    "img": "https://picsum.photos/seed/phn018/400/400"
+  },
+  {
+    "key": "phn-019",
+    "name": "Vivo V50",
+    "company": "Vivo",
+    "price": 499,
+    "img": "https://picsum.photos/seed/phn019/400/400"
+  },
+  {
+    "key": "phn-020",
+    "name": "Oppo Find X8 Pro",
+    "company": "Oppo",
+    "price": 1099,
+    "img": "https://picsum.photos/seed/phn020/400/400"
+  },
+  {
+    "key": "phn-021",
+    "name": "Oppo Reno 13 Pro",
+    "company": "Oppo",
+    "price": 649,
+    "img": "https://picsum.photos/seed/phn021/400/400"
+  },
+  {
+    "key": "phn-022",
+    "name": "Motorola Edge 60 Pro",
+    "company": "Motorola",
+    "price": 699,
+    "img": "https://picsum.photos/seed/phn022/400/400"
+  },
+  {
+    "key": "phn-023",
+    "name": "Motorola Razr 60 Ultra",
+    "company": "Motorola",
+    "price": 1199,
+    "img": "https://picsum.photos/seed/phn023/400/400"
+  },
+  {
+    "key": "phn-024",
+    "name": "Asus ROG Phone 9 Pro",
+    "company": "Asus",
+    "price": 1199,
+    "img": "https://picsum.photos/seed/phn024/400/400"
+  },
+  {
+    "key": "phn-025",
+    "name": "Asus Zenfone 12 Ultra",
+    "company": "Asus",
+    "price": 999,
+    "img": "https://picsum.photos/seed/phn025/400/400"
+  },
+  {
+    "key": "phn-026",
+    "name": "Sony Xperia 1 VI",
+    "company": "Sony",
+    "price": 1399,
+    "img": "https://picsum.photos/seed/phn026/400/400"
+  },
+  {
+    "key": "phn-027",
+    "name": "Honor Magic 7 Pro",
+    "company": "Honor",
+    "price": 1099,
+    "img": "https://picsum.photos/seed/phn027/400/400"
+  },
+  {
+    "key": "phn-028",
+    "name": "Huawei Pura 70 Ultra",
+    "company": "Huawei",
+    "price": 1299,
+    "img": "https://picsum.photos/seed/phn028/400/400"
+  },
+  {
+    "key": "phn-029",
+    "name": "Poco F7 Pro",
+    "company": "Poco",
+    "price": 599,
+    "img": "https://picsum.photos/seed/phn029/400/400"
+  },
+  {
+    "key": "phn-030",
+    "name": "Infinix GT 30 Pro",
+    "company": "Infinix",
+    "price": 399,
+    "img": "https://picsum.photos/seed/phn030/400/400"
+  }
+]
