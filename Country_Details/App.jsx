@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Outlet } from "react-router";
 import Header from "./components/Header/Header";
-import useCountries from "./components/Data/FetchData";
+import useCountries from "./hooks/useCountries";
 
 const App = () => {
     const countriesData = useCountries()
