@@ -1,5 +1,4 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
-import './App.css'
 
 function App() {
   let [password, setPassword] = useState("");
