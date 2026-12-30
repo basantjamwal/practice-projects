@@ -9,7 +9,7 @@ export default function CountryDetailsLoading() {
             <span className="sr-only">Loading country details...</span>
             <div className="mx-auto w-full max-w-6xl" aria-hidden="true">
                 <div className="mb-4 h-10 w-24 animate-pulse rounded-lg bg-slate-200 motion-reduce:animate-none dark:bg-slate-700" />
-                <div className="flex w-full animate-pulse flex-col items-center justify-center gap-10 rounded-2xl bg-sky-200 px-6 py-10 md:flex-row motion-reduce:animate-none dark:bg-slate-800">
+                <div className="flex w-full animate-pulse flex-col items-center justify-center gap-10 rounded-2xl bg-slate-200 px-6 py-10 md:flex-row motion-reduce:animate-none dark:bg-slate-800">
                     <div className="w-full md:w-1/2">
                         <div className="h-72 w-full rounded-xl bg-white p-4 shadow-sm dark:bg-slate-700">
                             <div className="h-full w-full rounded-lg bg-slate-200 dark:bg-slate-600" />

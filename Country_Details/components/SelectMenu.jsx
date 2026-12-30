@@ -1,7 +1,7 @@
 export default function SelectMenu({ RegionFilter }) {
     return (
         <select
-            className="rounded-xl bg-white px-4 py-3 text-slate-800 shadow-md dark:bg-slate-800 dark:text-slate-100"
+            className="rounded-xl bg-white px-2 py-1 text-slate-800 shadow-md dark:bg-slate-800 dark:text-slate-100"
             aria-label="Filter countries by region"
             onChange={RegionFilter}
         >
