@@ -1,23 +1,35 @@
+import { useState } from "react"
 import Input from "./Input"
 
 function Form({ setExpenses }) {
+    const [Expense, setExpense] = useState({
+        title: "",
+        category: "",
+        price: "",
+    })
+
+    const handleSubmit = (e) => {
+        const { name, value } = e.target
+        setExpense((prev) => ({ ...prev, [name]: value }))
+    }
 
     function SubmitHandler(e) {
         e.preventDefault()
-        const formData = new FormData(e.target)
-        const data = {}
-        for (const [key, value] of formData.entries()) {
-            data[key] = value
+
+        const exp = {
+            id: crypto.randomUUID(),
+            ...Expense,
         }
 
         setExpenses(
-            (prev) => [...prev , {
-                id: crypto.randomUUID(),
-                ...data
-            }]
+            (prev) => [...prev, exp]
         )
 
-        e.target.reset()
+        setExpense({
+            title: "",
+            category: "",
+            price: "",
+        })
     }
 
     return (
@@ -28,15 +40,24 @@ function Form({ setExpenses }) {
             <Input
                 label="Title"
                 placeholder="Enter Product Name"
+                value={Expense.title}
+                onChange={handleSubmit}
+                required
             />
             <Input
                 label="Category"
                 options={["Electronics", "Clothing", "Books", "Grocery"]}
+                value={Expense.category}
+                onChange={handleSubmit}
+                required
             />
             <Input
                 label="Price"
                 type="number"
                 placeholder="Enter Price"
+                value={Expense.price}
+                onChange={handleSubmit}
+                required
             />
             <button
                 type="submit"

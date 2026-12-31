@@ -1,4 +1,4 @@
-function Input({ label, type = "text", placeholder, options }) {
+function Input({ label, type = "text", placeholder, options, value, onChange, required }) {
     const name = label.toLowerCase()
 
     return (
@@ -11,6 +11,9 @@ function Input({ label, type = "text", placeholder, options }) {
                     id={name}
                     className="rounded border border-slate-400 p-2 dark:border-slate-600 dark:bg-slate-800 dark:text-white"
                     name={name}
+                    value={value}
+                    onChange={onChange}
+                    required={required}
                 >
                     <option value="" hidden>
                         Select Category
@@ -28,6 +31,9 @@ function Input({ label, type = "text", placeholder, options }) {
                     type={type}
                     placeholder={placeholder}
                     name={name}
+                    value={value}
+                    onChange={onChange}
+                    required={required}
                 />
             )}
         </div>
