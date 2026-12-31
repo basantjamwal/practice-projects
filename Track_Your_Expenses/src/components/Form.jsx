@@ -1,7 +1,7 @@
 import { useState } from "react"
 import Input from "./Input"
 
-function Form({ setExpenses }) {
+function Form({ setExpenses , options }) {
     const [Expense, setExpense] = useState({
         title: "",
         category: "",
@@ -46,7 +46,7 @@ function Form({ setExpenses }) {
             />
             <Input
                 label="Category"
-                options={["Electronics", "Clothing", "Books", "Grocery"]}
+                options={options}
                 value={Expense.category}
                 onChange={handleSubmit}
                 required
