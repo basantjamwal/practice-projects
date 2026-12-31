@@ -1,69 +1,79 @@
-import { useState } from "react"
 import Input from "./Input"
 
-function Form({ setExpenses , options }) {
-    const [Expense, setExpense] = useState({
-        title: "",
-        category: "",
-        price: "",
-    })
-
-    const handleSubmit = (e) => {
-        const { name, value } = e.target
-        setExpense((prev) => ({ ...prev, [name]: value }))
-    }
-
-    function SubmitHandler(e) {
-        e.preventDefault()
-
-        const exp = {
-            id: crypto.randomUUID(),
-            ...Expense,
-        }
-
-        setExpenses(
-            (prev) => [...prev, exp]
-        )
-
-        setExpense({
+function Form({
+    categories,
+    setExpenses,
+    formData,
+    setFormData,
+    editRowId,
+    setEditRowId,
+}) {
+    const clearFormData = () => {
+        setFormData({
             title: "",
             category: "",
             price: "",
         })
     }
 
+    const handleChange = (e) => {
+        const { name, value } = e.target
+        setFormData((previousExpense) => ({ ...previousExpense, [name]: value }))
+    }
+
+    function handleSubmit(event) {
+        event.preventDefault()
+
+        if (editRowId) {
+            setExpenses((previousExpenses) =>
+                previousExpenses.map((expense) =>
+                    expense.id === editRowId ? { ...formData, id: editRowId } : expense,
+                ),
+            )
+            setEditRowId("")
+            clearFormData()
+            return
+        }
+
+        const newExpense = {
+            id: crypto.randomUUID(),
+            ...formData,
+        }
+
+        setExpenses((previousExpenses) => [...previousExpenses, newExpense])
+
+        clearFormData()
+    }
+
     return (
-        <form
-            className="mt-10 px-4"
-            onSubmit={SubmitHandler}
-        >
+        <form className="mt-10 px-4" onSubmit={handleSubmit}>
             <Input
                 label="Title"
                 placeholder="Enter Product Name"
-                value={Expense.title}
-                onChange={handleSubmit}
+                value={formData.title}
+                onChange={handleChange}
                 required
             />
             <Input
                 label="Category"
-                options={options}
-                value={Expense.category}
-                onChange={handleSubmit}
+                options={categories}
+                value={formData.category}
+                onChange={handleChange}
                 required
             />
             <Input
                 label="Price"
                 type="number"
                 placeholder="Enter Price"
-                value={Expense.price}
-                onChange={handleSubmit}
+                value={formData.price}
+                onChange={handleChange}
                 required
             />
             <button
                 type="submit"
-                className="bg-blue-500 text-white py-1 px-2 rounded-md"
+                className={`${editRowId ? "bg-green-600 hover:bg-green-700" : "bg-blue-600 hover:bg-blue-700"} w-full rounded-md px-4 py-2 font-medium text-white transition focus:outline-none focus:ring-2 focus:ring-offset-2 ${editRowId ? "focus:ring-green-500" : "focus:ring-blue-500"}`}
             >
-                Add Product
+                {editRowId ? "Save" : "Add Product"}
             </button>
         </form>
     )
