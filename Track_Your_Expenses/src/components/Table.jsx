@@ -1,5 +1,4 @@
 import { useState } from "react"
-import useLocalStorage from "./hooks/useLocalStorage"
 import ContextMenu from "./ContextMenu"
 
 function Table({
@@ -13,8 +12,6 @@ function Table({
     const [sortOrder, setSortOrder] = useState("clear")
     const [selectedRowId, setSelectedRowId] = useState(null)
     const [menuPosition, setMenuPosition] = useState({})
- 
-    const [error , data , setData] = useLocalStorage();
 
     const filteredExpenses = expenses.filter(
         (expense) => !filter || expense.category === filter,
@@ -32,7 +29,7 @@ function Table({
     )
 
     const resetMenuPosition = () => {
-        if (Object.keys(menuPosition) > 0) {
+        if (Object.keys(menuPosition).length > 0) {
             setMenuPosition({})
         }
     }

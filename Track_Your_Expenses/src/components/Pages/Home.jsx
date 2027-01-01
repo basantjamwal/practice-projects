@@ -1,9 +1,10 @@
 import { useState } from "react"
 import Form from "../Form"
 import Table from "../Table"
+import useLocalStorage from "../hooks/useLocalStorage"
 
 function Home() {
-    const [expenses, setExpenses] = useState([])
+    const [expenses, setExpenses] = useLocalStorage()
     const [editRowId, setEditRowId] = useState("")
     const [formData, setFormData] = useState({
         title: "",
