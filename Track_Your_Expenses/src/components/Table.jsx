@@ -1,4 +1,5 @@
 import { useState } from "react"
+import useLocalStorage from "./hooks/useLocalStorage"
 import ContextMenu from "./ContextMenu"
 
 function Table({
@@ -9,12 +10,21 @@ function Table({
     setEditRowId,
 }) {
     const [filter, setFilter] = useState("")
+    const [sortOrder, setSortOrder] = useState("clear")
     const [selectedRowId, setSelectedRowId] = useState(null)
     const [menuPosition, setMenuPosition] = useState({})
+ 
+    const [error , data , setData] = useLocalStorage();
 
     const filteredExpenses = expenses.filter(
         (expense) => !filter || expense.category === filter,
     )
+
+    const displayedExpenses = [...filteredExpenses].sort((a, b) => {
+        if (sortOrder === "low-to-high") return a.price - b.price
+        if (sortOrder === "high-to-low") return b.price - a.price
+        return 0
+    })
 
     const totalAmount = filteredExpenses.reduce(
         (total, expense) => total + Number(expense.price),
@@ -22,7 +32,9 @@ function Table({
     )
 
     const resetMenuPosition = () => {
-        setMenuPosition({})
+        if (Object.keys(menuPosition) > 0) {
+            setMenuPosition({})
+        }
     }
 
     return (
@@ -57,11 +69,24 @@ function Table({
                                 ))}
                             </select>
                         </th>
-                        <th className="border border-gray-400 p-2 dark:border-slate-600">Price</th>
+                        <th className="border border-gray-400 p-0 dark:border-slate-600">
+                            <div className="flex min-h-10 items-center px-2">
+                                <select
+                                    aria-label="Sort expenses by price"
+                                    className="block h-full w-full border-0 bg-transparent font-medium outline-none dark:bg-slate-800"
+                                    value={sortOrder}
+                                    onChange={(e) => setSortOrder(e.target.value)}
+                                >
+                                    <option value="clear">Price: Clear</option>
+                                    <option value="low-to-high">Price: Low to high</option>
+                                    <option value="high-to-low">Price: High to low</option>
+                                </select>
+                            </div>
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
-                    {filteredExpenses.map(({ title, category, price, id }) => (
+                    {displayedExpenses.map(({ title, category, price, id }) => (
                         <tr
                             id={id}
                             key={id}
@@ -85,7 +110,7 @@ function Table({
                         <td className="border border-gray-400 p-2 dark:border-slate-600">₹{totalAmount}</td>
                     </tr>
                 </tfoot>
-            </table>
+            </table >
         </>
     )
 }
